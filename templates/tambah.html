@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Tambah Anggota - Sistem Manajemen Internal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Tambah Anggota Baru</h2>
+</div>
+
+<div class="form-wrapper">
+    <form action="{{ url_for('tambah') }}" method="POST">
+        <div class="form-group">
+            <label>NIM</label>
+            <input type="text" name="nim" required placeholder="Masukkan NIM">
+        </div>
+        <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" name="nama" required placeholder="Masukkan Nama Lengkap">
+        </div>
+        <div class="form-group">
+            <label>Program Studi</label>
+            <input type="text" name="prodi" required placeholder="Contoh: Teknik Informatika">
+        </div>
+        <div class="form-group">
+            <label>Jabatan</label>
+            <select name="jabatan" required>
+                <option value="Anggota">Anggota</option>
+                <option value="Ketum">Ketua Umum</option>
+                <option value="Sekjen">Sekretaris Jenderal</option>
+                <option value="Bendahara">Bendahara</option>
+                <option value="Kadep">Ketua Departemen</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Status Keaktifan</label>
+            <select name="status" required>
+                <option value="Aktif">Aktif</option>
+                <option value="Non-Aktif">Non-Aktif</option>
+            </select>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan Data</button>
+            <a href="{{ url_for('index') }}" class="btn btn-batal">Batal</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

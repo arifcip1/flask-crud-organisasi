@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Tambah Kas - Sistem Manajemen Internal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Catat Transaksi Kas</h2>
+</div>
+
+<div class="form-wrapper">
+    <form action="{{ url_for('kas_tambah') }}" method="POST">
+        <div class="form-group">
+            <label>Tanggal</label>
+            <input type="date" name="tanggal" required>
+        </div>
+        <div class="form-group">
+            <label>Jenis Transaksi</label>
+            <select name="jenis" required>
+                <option value="Pemasukan">Pemasukan</option>
+                <option value="Pengeluaran">Pengeluaran</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Nominal (Rp)</label>
+            <input type="number" name="nominal" required placeholder="Contoh: 50000" min="0">
+        </div>
+        <div class="form-group">
+            <label>Keterangan</label>
+            <input type="text" name="keterangan" required placeholder="Keterangan transaksi">
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
+            <a href="{{ url_for('kas_index') }}" class="btn btn-batal">Batal</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

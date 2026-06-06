@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Anggota - Sistem Manajemen Internal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Edit Data Anggota</h2>
+</div>
+
+<div class="form-wrapper">
+    <form action="{{ url_for('edit', id=anggota.id) }}" method="POST">
+        <div class="form-group">
+            <label>NIM</label>
+            <input type="text" name="nim" value="{{ anggota.nim }}" required>
+        </div>
+        <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" name="nama" value="{{ anggota.nama }}" required>
+        </div>
+        <div class="form-group">
+            <label>Program Studi</label>
+            <input type="text" name="prodi" value="{{ anggota.prodi }}" required>
+        </div>
+        <div class="form-group">
+            <label>Jabatan</label>
+            <select name="jabatan" required>
+                <option value="Anggota" {% if anggota.jabatan == 'Anggota' %}selected{% endif %}>Anggota</option>
+                <option value="Ketum" {% if anggota.jabatan == 'Ketum' %}selected{% endif %}>Ketua Umum</option>
+                <option value="Sekjen" {% if anggota.jabatan == 'Sekjen' %}selected{% endif %}>Sekretaris Jenderal</option>
+                <option value="Bendahara" {% if anggota.jabatan == 'Bendahara' %}selected{% endif %}>Bendahara</option>
+                <option value="Kadep" {% if anggota.jabatan == 'Kadep' %}selected{% endif %}>Ketua Departemen</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Status Keaktifan</label>
+            <select name="status" required>
+                <option value="Aktif" {% if anggota.status == 'Aktif' %}selected{% endif %}>Aktif</option>
+                <option value="Non-Aktif" {% if anggota.status == 'Non-Aktif' %}selected{% endif %}>Non-Aktif</option>
+            </select>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Perbarui Data</button>
+            <a href="{{ url_for('index') }}" class="btn btn-batal">Batal</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

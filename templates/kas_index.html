@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Kas Organisasi - Sistem Manajemen Internal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Kas Organisasi</h2>
+    <a href="{{ url_for('kas_tambah') }}" class="btn btn-primary">+ Catat Transaksi</a>
+</div>
+
+<div class="stats-container">
+    <div class="stat-card">
+        <div class="stat-title">Total Pemasukan</div>
+        <div class="stat-value text-success">Rp {{ "{:,.0f}".format(pemasukan).replace(',', '.') }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-title">Total Pengeluaran</div>
+        <div class="stat-value text-danger">Rp {{ "{:,.0f}".format(pengeluaran).replace(',', '.') }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-title">Saldo Akhir</div>
+        <div class="stat-value {% if saldo >= 0 %}text-success{% else %}text-danger{% endif %}">
+            Rp {{ "{:,.0f}".format(saldo).replace(',', '.') }}
+        </div>
+    </div>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Tanggal</th>
+                <th>Jenis</th>
+                <th>Keterangan</th>
+                <th>Nominal</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for k in kas %}
+            <tr>
+                <td>{{ k.tanggal }}</td>
+                <td>
+                    <span class="badge {% if k.jenis == 'Pemasukan' %}badge-success{% else %}badge-danger{% endif %}">
+                        {{ k.jenis }}
+                    </span>
+                </td>
+                <td>{{ k.keterangan }}</td>
+                <td style="font-weight: 600;">
+                    {% if k.jenis == 'Pemasukan' %}+{% else %}-{% endif %} Rp {{ "{:,.0f}".format(k.nominal).replace(',', '.') }}
+                </td>
+                <td class="actions">
+                    <a href="{{ url_for('kas_edit', id=k.id) }}" class="btn btn-edit">Edit</a>
+                    <a href="{{ url_for('kas_hapus', id=k.id) }}" class="btn btn-hapus" onclick="return confirm('Yakin ingin menghapus transaksi ini?')">Hapus</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" style="text-align: center; color: var(--text-secondary); padding: 2rem;">Belum ada data transaksi kas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

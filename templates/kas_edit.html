@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Kas - Sistem Manajemen Internal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Edit Transaksi Kas</h2>
+</div>
+
+<div class="form-wrapper">
+    <form action="{{ url_for('kas_edit', id=kas.id) }}" method="POST">
+        <div class="form-group">
+            <label>Tanggal</label>
+            <input type="date" name="tanggal" value="{{ kas.tanggal }}" required>
+        </div>
+        <div class="form-group">
+            <label>Jenis Transaksi</label>
+            <select name="jenis" required>
+                <option value="Pemasukan" {% if kas.jenis == 'Pemasukan' %}selected{% endif %}>Pemasukan</option>
+                <option value="Pengeluaran" {% if kas.jenis == 'Pengeluaran' %}selected{% endif %}>Pengeluaran</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Nominal (Rp)</label>
+            <input type="number" name="nominal" value="{{ kas.nominal }}" required min="0">
+        </div>
+        <div class="form-group">
+            <label>Keterangan</label>
+            <input type="text" name="keterangan" value="{{ kas.keterangan }}" required>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Perbarui Transaksi</button>
+            <a href="{{ url_for('kas_index') }}" class="btn btn-batal">Batal</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
